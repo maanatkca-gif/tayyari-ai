@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #F6F8FB;
+  --sheet: #FFFFFF;
+  --ink: #171C2E;
+  --ink-muted: #5A637D;
+  --rule: #E2E7F0;
+  --pen-blue: #2336A0;
+  --pen-red: #C2283A;
+  --pass: #17795E;
+  --marker: #FFE45C;
+}
+
+.dark {
+  --paper: #101521;
+  --sheet: #182033;
+  --ink: #E8EBF5;
+  --ink-muted: #9BA6C4;
+  --rule: #25304A;
+  --pen-blue: #9DB0FF;
+  --pen-red: #FF8A94;
+  --pass: #5FD1AE;
+  --marker: #6B5E12;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle ruled-paper surface for answer sheets */
+.answer-sheet {
+  background-color: var(--sheet);
+  border: 1px solid var(--rule);
+  box-shadow: 0 2px 10px rgba(23, 28, 46, 0.04);
+}
+
+.ruled-bg {
+  background-image: linear-gradient(to bottom, transparent 31px, var(--rule) 32px);
+  background-size: 100% 32px;
+}
+
+.marker-highlight {
+  background: linear-gradient(120deg, var(--marker) 0%, var(--marker) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 42%;
+  background-position: 0 88%;
+  padding: 0 3px;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--pen-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
